@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickData Hub - Buy Mobile Data</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f4f6fb;color:#111}
+header{background:#1e3a8a;color:white;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:22px}
+nav button{margin-left:10px}
+.container{max-width:1100px;margin:auto;padding:20px}
+.hero{background:white;border-radius:18px;padding:30px;box-shadow:0 10px 25px rgba(0,0,0,0.08);margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:white;border-radius:16px;padding:20px;box-shadow:0 8px 18px rgba(0,0,0,0.08);text-align:center}
+.price{font-size:22px;font-weight:bold;margin:10px 0}
+.badge{display:inline-block;background:#e0e7ff;color:#1e3a8a;padding:4px 10px;border-radius:20px;font-size:12px;margin-bottom:8px}
+button{background:#2563eb;color:white;border:none;padding:10px 16px;border-radius:10px;cursor:pointer}
+button:hover{background:#1d4ed8}
+input,select{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #ccc}
+.section{margin-top:40px}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,0.08)}
+th,td{padding:12px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
+th{background:#f1f5f9}
+footer{text-align:center;padding:25px;margin-top:40px;color:#555}
+.dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin-bottom:20px}
+.stat{background:white;padding:18px;border-radius:14px;box-shadow:0 8px 18px rgba(0,0,0,0.08)}
+.stat h3{margin:0;font-size:14px;color:#666}
+.stat p{font-size:22px;font-weight:bold;margin:6px 0 0}
+</style>
+</head>
+<body><header>
+<h1>QuickData Hub</h1>
+<nav>
+<button onclick="showPage('shop')">Shop</button>
+<button onclick="showPage('payment')">Payment</button>
+<button onclick="showPage('admin')">Admin</button>
+</nav>
+</header><div class="container"><div id="shop">
+<div class="hero">
+<h2>Buy Affordable Mobile Data</h2>
+<p>Select a bundle and pay with Mobile Money. Your data will be delivered after payment confirmation.</p>
+</div><div class="grid"><div class="card">
+<div class="badge">MTN</div>
+<h3>1 GB Data</h3>
+<p class="price">GHS 5</p>
+<button onclick="selectBundle('MTN 1GB - GHS 5')">Buy</button>
+</div><div class="card">
+<div class="badge">MTN</div>
+<h3>3 GB Data</h3>
+<p class="price">GHS 12</p>
+<button onclick="selectBundle('MTN 3GB - GHS 12')">Buy</button>
+</div><div class="card">
+<div class="badge">Telecel</div>
+<h3>2 GB Data</h3>
+<p class="price">GHS 8</p>
+<button onclick="selectBundle('Telecel 2GB - GHS 8')">Buy</button>
+</div><div class="card">
+<div class="badge">AT</div>
+<h3>5 GB Data</h3>
+<p class="price">GHS 20</p>
+<button onclick="selectBundle('AT 5GB - GHS 20')">Buy</button>
+</div></div>
+</div><div id="payment" class="hidden section">
+<h2>Mobile Money Payment</h2><div class="card" style="max-width:500px;margin:auto">
+<p><strong>MoMo Number:</strong> 0550000000</p>
+<p><strong>Name:</strong> QuickData Hub</p><form onsubmit="submitOrder(event)">
+<input id="customer" placeholder="Your phone number" required>
+<input id="bundle" placeholder="Selected bundle" required>
+<input id="trx" placeholder="MoMo transaction ID" required>
+<button type="submit">Submit Order</button>
+</form><p id="msg" class="hidden">Order submitted successfully.</p>
+</div>
+</div><div id="admin" class="hidden section">
+<h2>Admin Dashboard</h2><div class="dashboard">
+<div class="stat">
+<h3>Total Orders</h3>
+<p id="totalOrders">0</p>
+</div>
+<div class="stat">
+<h3>Pending</h3>
+<p id="pendingOrders">0</p>
+</div>
+</div><table>
+<thead>
+<tr>
+<th>Customer</th>
+<th>Bundle</th>
+<th>Transaction</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="ordersTable"></tbody>
+</table>
+</div></div><footer>
+<p>Customer Support WhatsApp: +233XXXXXXXXX</p>
+<p>© 2026 QuickData Hub</p>
+</footer><script>
+let orders=[];
+
+function showPage(page){
+['shop','payment','admin'].forEach(p=>{
+document.getElementById(p).classList.add('hidden')
+})
+
+document.getElementById(page).classList.remove('hidden')
+}
+
+function selectBundle(bundle){
+showPage('payment')
+document.getElementById('bundle').value=bundle
+}
+
+function submitOrder(e){
+e.preventDefault()
+
+let customer=document.getElementById('customer').value
+let bundle=document.getElementById('bundle').value
+let trx=document.getElementById('trx').value
+
+orders.push({customer,bundle,trx,status:'Pending'})
+
+updateTable()
+
+document.getElementById('msg').classList.remove('hidden')
+}
+
+function updateTable(){
+let table=document.getElementById('ordersTable')
+table.innerHTML=''
+
+orders.forEach(o=>{
+let row=`<tr>
+<td>${o.customer}</td>
+<td>${o.bundle}</td>
+<td>${o.trx}</td>
+<td>${o.status}</td>
+</tr>`
+
+table.innerHTML+=row
+})
+
+document.getElementById('totalOrders').innerText=orders.length
+
+document.getElementById('pendingOrders').innerText=
+orders.filter(o=>o.status==='Pending').length
+}
+</script></body>
+</html>
